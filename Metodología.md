@@ -1,15 +1,15 @@
 ---
 ## Metodología
 
-Para el diseño de nuestra solución, enfocada en el procesamiento distribuido de imágenes de gran formato, se siguió un enfoque de **maestro-esclavo** implementado sobre una pequeña granja de computadoras. Este diseño permite una eficiente distribución de la carga de trabajo y optimiza el tiempo de procesamiento.
+Para el diseño de nuestra solución, enfocada en el procesamiento distribuido de imágenes de gran formato, seguimos un enfoque de **maestro-esclavo** implementado sobre una pequeña granja de computadoras. Este diseño permite una eficiente distribución de la carga de trabajo y optimiza el tiempo de procesamiento.
 
 ### Diseño de la Solución Propuesta
 
 La arquitectura de nuestra solución se basa en un equipo **maestro** y **tres equipos esclavos**. La comunicación entre estos equipos se establece a través de un **switch Cisco**, utilizando **direcciones IP estáticas** en el sistema operativo **Ubuntu 24.04.2 LTS**.
 
-El **equipo maestro** es el encargado de la orquestación de la tarea principal. Su función primordial es dividir las **600 imágenes de gran formato** (con un mínimo de $3000 \times 3000$ píxeles cada una) entre los equipos esclavos. La asignación de la carga de trabajo se realiza de manera inteligente, considerando la **cantidad de núcleos de procesamiento disponibles en cada esclavo**, lo que permite una distribución equitativa y eficiente de la tarea. Una vez procesadas, las imágenes resultantes son centralizadas y **guardadas en el equipo maestro**.
+El **equipo maestro** es el encargado de la orquestación de la tarea principal. Su función primordial es dividir las **600 imágenes de gran formato** (con un mínimo de $3000 \times 3000$ píxeles cada una) entre los equipos esclavos. La asignación de la carga de trabajo se realiza de manera inteligente, considerando la **cantidad de núcleos de procesamiento disponibles en cada esclavo**, lo que permite una distribución equitativa y eficiente de la tarea. Una vez procesadas, las imágenes resultantes son centralizadas y **guardadas en el equipo maestro**. Además, a cada imagen procesada se le agrega una **terminación específica en su nombre de archivo** para identificar el tipo de procesamiento que se le realizó (por ejemplo, `imagen_gris.png`, `imagen_espejoV.jpg`).
 
-Para la ejecución paralela y la comunicación eficiente entre los nodos, se utiliza **MPICH2 Cluster**, aprovechando al máximo la **paralelización** en cada máquina. Esto es fundamental para acelerar significativamente el procesamiento de las imágenes.
+Para la ejecución paralela y la comunicación eficiente entre los nodos, utilizamos **MPI (Message Passing Interface)** para la distribución de la carga de trabajo entre el maestro y los esclavos. Dentro de cada esclavo, empleamos **OpenMP** para la paralelización a nivel de núcleo, aprovechando al máximo los recursos de cada máquina y acelerando significativamente el procesamiento de las imágenes.
 
 La interacción con el usuario se facilita mediante una **interfaz gráfica (GUI)** desarrollada con **PyQt Designer**. Esta interfaz permite al usuario:
 
@@ -30,7 +30,7 @@ Durante el procesamiento, la GUI proporciona **retroalimentación visual** al us
     * **Filtros a aplicar:** Escala de grises, espejo vertical, espejo horizontal, espejo vertical en grises, espejo horizontal en grises, *blurring*. Estos filtros se aplican a todas las imágenes.
 
 * **Salidas:**
-    * **Imágenes procesadas:** Archivos de imagen guardados en el directorio de salida especificado por el usuario.
+    * **Imágenes procesadas:** Archivos de imagen guardados en el directorio de salida especificado por el usuario, con una **terminación específica** para identificar el tipo de procesamiento realizado.
     * **Archivo de reporte (.txt):** Un archivo que resume la información del procesamiento, con el siguiente formato:
 
         ```
@@ -53,5 +53,5 @@ El experimento se llevará a cabo bajo las siguientes condiciones de operación:
 * **Conectividad de Red:** Los equipos estarán interconectados a través de un switch Cisco, utilizando direcciones IP estáticas para asegurar una comunicación estable y predecible.
 * **Volumen de Datos:** Se procesarán 600 imágenes, cada una con una resolución mínima de $3000 \times 3000$ píxeles.
 * **Filtros Aplicados:** A cada imagen se le aplicarán los siguientes filtros: escala de grises, espejo vertical, espejo horizontal, espejo vertical en grises, espejo horizontal en grises y *blurring* con un kernel programable por el usuario.
-* **Software de Paralelización:** Se utilizará MPICH2 Cluster para la gestión de la paralelización de tareas entre los nodos.
+* **Software de Paralelización:** Se utilizará **MPI** para la comunicación y distribución de tareas entre el maestro y los esclavos, y **OpenMP** para la paralelización a nivel de núcleo dentro de cada máquina.
 * **Interfaz de Usuario:** La operación se realizará a través de una interfaz gráfica desarrollada con PyQt Designer, que permitirá la configuración de parámetros y la visualización del progreso.
