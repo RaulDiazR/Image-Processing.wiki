@@ -1,6 +1,4 @@
 ---
-## Metodología
-
 Para el diseño de nuestra solución, enfocada en el procesamiento distribuido de imágenes de gran formato, seguimos un enfoque de **maestro-esclavo** implementado sobre una pequeña granja de computadoras. Este diseño permite una eficiente distribución de la carga de trabajo y optimiza el tiempo de procesamiento.
 
 ### Diseño de la Solución Propuesta
