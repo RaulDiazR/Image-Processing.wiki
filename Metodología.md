@@ -22,7 +22,7 @@ Durante el procesamiento, la GUI proporciona **retroalimentación visual** al us
 ### Entradas y Salidas
 
 * **Entradas:**
-    * **Directorio de imágenes:** Ruta de un directorio que contiene 600 imágenes de gran formato (mínimo $3000 \times 3000$ píxeles).
+    * **Directorio de imágenes:** Ruta de un directorio que contiene 600 imágenes de gran formato (mínimo $2000 \times 2000$ píxeles).
     * **Directorio de salida:** Ruta donde se guardarán las imágenes procesadas.
     * **Tamaño del kernel de *blurring*:** Un valor entero entre 3 y 155, seleccionado por el usuario a través de la GUI.
     * **Filtros a aplicar:** Escala de grises, espejo vertical, espejo horizontal, espejo vertical en grises, espejo horizontal en grises, *blurring*. Estos filtros se aplican a todas las imágenes.
@@ -49,7 +49,7 @@ El experimento se llevará a cabo bajo las siguientes condiciones de operación:
 * **Infraestructura de Hardware:** Una granja de computadoras compuesta por un equipo maestro y tres equipos esclavos.
 * **Sistema Operativo:** Ubuntu 24.04.2 LTS en todos los nodos (maestro y esclavos).
 * **Conectividad de Red:** Los equipos estarán interconectados a través de un switch Cisco, utilizando direcciones IP estáticas para asegurar una comunicación estable y predecible.
-* **Volumen de Datos:** Se procesarán 600 imágenes .bmp, cada una con una resolución mínima de $3000 \times 3000$ píxeles.
+* **Volumen de Datos:** Se procesarán 600 imágenes .bmp, cada una con una resolución mínima de $2000 \times 2000$ píxeles.
 * **Filtros Aplicados:** A cada imagen se le aplicarán los siguientes filtros: escala de grises, espejo vertical, espejo horizontal, espejo vertical en grises, espejo horizontal en grises y *blurring* con un kernel programable por el usuario.
 * **Software de Paralelización:** Se utilizará **MPI** para la comunicación y distribución de tareas entre el maestro y los esclavos, y **OpenMP** para la paralelización a nivel de núcleo dentro de cada máquina.
 * **Interfaz de Usuario:** La operación se realizará a través de una interfaz gráfica desarrollada con PyQt Designer, que permitirá la configuración de parámetros y la visualización del progreso.
