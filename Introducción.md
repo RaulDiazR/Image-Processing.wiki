@@ -1,15 +1,21 @@
-Actualmente, se requiere de sistemas de almacenamiento y procesamiento de informaci ́on que sean confi-
-ables, donde la raz ́on costo beneficio, permita a las empresas mantenerse a la vanguardia sin problemas en
-operaci ́on y costo. Esto ha permitido el surgimiento de varias empresas a nivel mundial que ofrecen sus
-servicios de almacenamiento y procesamiento, siendo la de mayor preponderancia en el mercado, AWS.
-Sin embargo, para ciertas necesidades de empresas que comienzan operaciones o que sus necesidades no
-requieren del estado del arte en las caracteristicas de los servicios b ́asicos ofrecidos, se recomienda hacer
-uso de recursos locales de cómputo.
+## Descripción General del Proyecto
 
-Por este motivo, se plantea realizar un reto en el que un equipo de tres personas dise ̃nan un sistema
-distribuido constituido por tres computadoras, capaz de procesar y almacenar informaci ́on. Una de las
-tres computadoras es definida como el Master, mientras las otras dos son esclavos. Se define una carpeta
-compartida de la que se obtienen archivos de imagen en formato bmp y son procesadas en paralelo por
-los tres equipos que conforman el sistema distribuido. El sistema distribuido debe tener acciones a seguir
-en caso de que uno o dos de los esclavos fallen y repartir el trabajo entre los equipos que responden al
-llamado del Master.
+Actualmente, se requiere de sistemas de almacenamiento y procesamiento de información que sean confiables, donde la razón **costo-beneficio** permita a las empresas mantenerse a la vanguardia sin problemas en operación y costo.
+
+Esto ha permitido el surgimiento de varias empresas a nivel mundial que ofrecen servicios de almacenamiento y procesamiento, siendo **AWS (Amazon Web Services)** la de mayor preponderancia en el mercado. Sin embargo, para ciertas necesidades de empresas que apenas comienzan operaciones o cuyos requerimientos no exigen el estado del arte en servicios básicos, se recomienda hacer uso de recursos locales de cómputo.
+
+## Objetivo del Reto
+
+Por este motivo, se plantea realizar un reto en el que un equipo de tres personas diseñe un **sistema distribuido** constituido por **tres computadoras**, capaz de procesar y almacenar información.
+
+- Una de las tres computadoras será definida como el **Master**.
+- Las otras dos computadoras funcionarán como **Esclavos (Slaves)**.
+- Se definirá una **carpeta compartida**, desde la cual se obtendrán archivos de imagen en formato **.bmp**.
+- Las imágenes serán procesadas en **paralelo** por los tres equipos que conforman el sistema distribuido.
+
+## Consideraciones de Tolerancia a Fallos
+
+El sistema distribuido debe contemplar mecanismos de **tolerancia a fallos**, tales como:
+
+- Detección de fallas en uno o dos de los esclavos.
+- Reasignación del trabajo entre los equipos que continúen respondiendo al **llamado del Master**.
