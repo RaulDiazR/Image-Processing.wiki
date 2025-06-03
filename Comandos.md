@@ -148,4 +148,114 @@ chmod 644 /mirror/machinefile
 
 ### Configuración de Esclavo (ejemplo: ub2)
 
+### Paso 1: Comfigurar red y hostname
 
+```bash
+sudo nano /etc/netplan/01-netcfg.yaml
+```
+
+Contenido:
+```bash
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s8:
+      addresses:
+        - 192.168.20.3/24
+      dhcp4: no
+```
+
+Actualizamos los cambios y vemos la IP
+```bash
+sudo netplan apply
+ip a
+```
+
+Asignar hostname:
+```bash
+sudo hostnamectl set-hostname ub2
+```
+
+Editar /etc/hosts:
+```bash
+sudo nano /etc/hosts
+```
+
+Agregar:
+```bash
+192.168.20.1  ub0
+192.168.20.2  ub1
+192.168.20.3  ub2
+192.168.20.4  ub3
+```
+
+### Paso 2: Instalar dependencias
+
+```bash
+sudo apt update
+sudo apt install -y nfs-common openssh-server openmpi-bin openmpi-common libopenmpi-dev
+```
+
+### Paso 3: Montar carpeta NFS
+
+```bash
+sudo mkdir -p /mirror
+sudo nano /etc/fstab
+```
+
+Agregar:
+```bash
+192.168.20.1:/mirror /mirror nfs defaults 0 0
+```
+
+Montar:
+```bash
+sudo mount -a
+ls /mirror
+```
+
+### Paso 4: Crear usuario mpiu
+
+```bash
+sudo useradd -m -u 1001 -d /mirror/mpiu -s /bin/bash mpiu
+sudo chown -R mpiu:mpiu /mirror/mpiu
+sudo usermod -aG sudo mpiu  # Opcional
+```
+
+### Paso 5: Habilitar SSH sin contraseña
+
+```bash
+su - mpiu
+ssh-keygen -t rsa
+```
+
+Desde ub0 (como mpiu):
+
+```bash
+ssh-copy-id mpiu@ub2
+ssh-copy-id mpiu@ub3
+```
+
+Verificar permisos:
+
+```bash
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+
+Probar conexión:
+
+```bash
+ssh ub0 hostname
+```
+
+### Paso 6: Verificar archivo machinefile
+
+Asegúrate de que /mirror/machinefile contenga:
+```bash
+ub0 slots=6
+ub1 slots=6
+ub2 slots=6
+ub3 slots=6
+```
