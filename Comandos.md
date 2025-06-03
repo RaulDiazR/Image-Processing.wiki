@@ -146,6 +146,6 @@ sudo chown mpiu:mpiu /mirror/machinefile
 chmod 644 /mirror/machinefile
 ```
 
-
+### Configuración de Esclavo (ejemplo: ub2)
 
 
