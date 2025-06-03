@@ -1,0 +1,96 @@
+## Comandos
+
+### Paso 1: Configurar red y hostname
+
+Editar netplan para fijar IP estática:
+
+```bash
+sudo nano /etc/netplan/01-netcfg.yaml
+```
+Ejemplo de configuración (ajusta el nombre de la interfaz si no es enp0s8):
+
+```bash
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s8:
+      addresses:
+        - 192.168.20.1/24
+      dhcp4: no
+```
+
+Aplicar cambios y verificar IP:
+```bash
+sudo netplan apply
+ip a  # Aquí se verifica si la IP fue colocada de buena manera
+```
+
+Asignar nombre de host:
+```bash
+sudo hostnamectl set-hostname ub0 #Aquí se puede poner el nombre que se desee 
+```
+
+Editar /etc/hosts para resolver los nombres de las máquinas:
+```bash
+sudo nano /etc/hosts
+```
+
+Agregar las siguientes líneas:
+```bash
+127.0.0.1       localhost
+192.168.20.1    ub0
+192.168.20.2    ub1
+192.168.20.3    ub2
+192.168.20.4    ub3 #Para este ejercicio, estas fueron las configuraciones asignadas
+```
+
+### Paso 2: Instalar dependencias y configurar NFS
+
+Actualizar paquetes e instalar NFS y OpenMPI:
+```bash
+sudo apt update
+sudo apt install -y nfs-kernel-server openssh-server openmpi-bin openmpi-common libopenmpi-dev
+```
+
+Crear y preparar carpeta compartida:
+```bash
+sudo mkdir -p /mirror
+sudo chown nobody:nogroup /mirror
+```
+
+Configurar exportaciones NFS:
+```bash
+sudo nano /etc/exports
+```
+Agregar:
+```bash
+/mirror   192.168.20.0/24(rw,sync,no_subtree_check)
+```
+
+Aplicar configuración y reiniciar servicio:
+```bash
+sudo exportfs -ra
+sudo systemctl restart nfs-kernel-server
+```
+
+Verificar exportación:
+```bash
+sudo exportfs -v
+```
+
+### Paso 3: Crear usuario mpiu con home en /mirror/mpiu
+
+```bash
+sudo mkdir -p /mirror/mpiu
+sudo useradd -m -u 1001 -d /mirror/mpiu -s /bin/bash mpiu
+sudo chown -R mpiu:mpiu /mirror/mpiu
+```
+
+Asignar contraseña:
+```bash
+sudo passwd mpiu
+```
+
+
+
