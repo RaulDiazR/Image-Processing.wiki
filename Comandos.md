@@ -91,6 +91,61 @@ Asignar contraseña:
 ```bash
 sudo passwd mpiu
 ```
+### Paso 4: Habilitar SSH sin contraseña
+
+Cambiar a usuario mpiu:
+```bash
+sudo su - mpiu
+```
+
+Generar claves SSH:
+```bash
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+[ -f ~/.ssh/id_rsa ] || ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa
+```
+
+Copiar la clave pública a esclavos:
+```bash
+ssh-copy-id mpiu@ub1
+ssh-copy-id mpiu@ub2
+ssh-copy-id mpiu@ub3
+```
+
+Verificar permisos:
+```bash
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+
+Probar acceso sin contraseña:
+```bash
+ssh ub1 hostname
+ssh ub2 hostname
+ssh ub3 hostname
+```
+
+### Paso 5: Configurar archivo machinefile
+
+Editar el archivo:
+```bash
+sudo nano /mirror/machinefile
+```
+
+Contenido sugerido:
+```bash
+ub0 slots=6
+ub1 slots=6
+ub2 slots=6
+ub3 slots=6
+```
+
+Asignar permisos:
+```bash
+sudo chown mpiu:mpiu /mirror/machinefile
+chmod 644 /mirror/machinefile
+```
+
 
 
 
