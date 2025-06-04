@@ -15,6 +15,12 @@ Al hacer la ejecución de nuestra granja de computadoras para las 600 imágenes,
         Kernel utilizado para desenfoque: 155 #Valor máximo
         Total de localidades leídas: 253,840,626,252,000
         Total de localidades escritas: 63,380,930,400
-        Tiempo total de ejecución: [Tiempo en minutos y segundos]
-        MIPS estimados: [Valor MIPS]
+        Tiempo total de ejecución: 46 min 24.12 s
+        Velocidad : 519.6 GB/s
+        MIPS estimados: 1,823,065,185
         ```
+
+## Análisis
+
+
+

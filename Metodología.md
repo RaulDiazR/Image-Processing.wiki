@@ -37,6 +37,7 @@ Durante el procesamiento, la GUI proporciona **retroalimentación visual** al us
         Total de localidades leídas: [Número de localidades]
         Total de localidades escritas: [Número de localidades]
         Tiempo total de ejecución: [Tiempo en minutos y segundos]
+        Velocidad : [Valor GB/s]
         MIPS estimados: [Valor MIPS]
         ```
 
