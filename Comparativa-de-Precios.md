@@ -26,4 +26,25 @@ Para evaluar la eficiencia económica de nuestra solución on-premise, realizamo
 | PC 4 | 2.12 | 0.76 | 5.25 | 21.31 |
 | **Total** | **4.60** | **3.04** | **25.03** | **83.52** |
 
+### Comparativa de Workstations Adicionales
+
+Además de las máquinas virtuales utilizadas en nuestro experimento, se consideraron otras workstations para fines comparativos, evaluando sus especificaciones técnicas y los costos operativos asociados, tanto en un entorno local como en plataformas de nube.
+
+#### Especificaciones de Workstations Adicionales
+
+| Equipo | Lenovo Thinkstation P3 Tiny | Lanix Titan Mini | Xtreme PC Gaming Dragonfly White |
+| :------ | :-------------------------- | :--------------- | :------------------------------- |
+| **CPUs** | 8 | 8 | 12 |
+| **Frecuencia de reloj** | 2.10 - 5.30 GHz | 1.20 - 4.40 GHz | 3.50 - 5.00 GHz |
+| **SO** | Windows 11 Pro | - | Windows 11 Prueba |
+| **RAM** | 16.00 GB | 16.0 GB | 32.0 GB |
+| **Energía** | 180 W | 40 W | 140 W |
+
+#### Comparativa de Costos Mensuales (Workstations Adicionales)
+
+| Equipo | Costo de Operación (USD) | AWS (USD) | Google Cloud (USD) | Microsoft Azure (USD) | Costo de la Máquina (USD) |
+| :----- | :----------------------- | :-------- | :----------------- | :-------------------- | :----------------------- |
+| Lenovo | 1.17                     | 1.76      | 79.91              | 129.63                | 1,949.41                 |
+| Lanix  | 0.39                     | 0.76      | 15.95              | 70.75                 | 505.67                   |
+| Gamer  | 1.36                     | 1.76      | 121.55             | 95.87                 | 585.36                   |
 
