@@ -1,5 +1,5 @@
 ## Resultados obtenidos
-# Pruebas locales (Fase intermedia)
+## Pruebas locales (Fase intermedia)
 Cómo se mencionó previamente, se iba a realizar la ejecución de 600 imágenes, dentro de este sistema de Master - Slave (Maestro - Esclavo) donde cada imágen iba a ser procesada con los siguientes filtros:
 - Escala de grises
 - Espejo vertical
@@ -19,7 +19,7 @@ En la fase intermedia se presentaron los principales avances del proyecto, dentr
         Promedio de Cantidad de MIPS estimados: 132,701.12
 ```
 
-# Pruebas del clúster de computadoras (Master - Slave / Fase final)
+## Pruebas del clúster de computadoras (Master - Slave / Fase final)
 
 Al hacer la ejecución de nuestra granja de computadoras para las 600 imágenes, se obtuvieron las siguientes métricas:
 
