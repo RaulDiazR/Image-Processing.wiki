@@ -19,7 +19,7 @@ En la fase intermedia se presentaron los principales avances del proyecto, dentr
         Promedio de Cantidad de MIPS estimados: 132,701.12
 ```
 
-## Pruebas del clúster de computadoras (Master - Slave / Fase final)
+# Pruebas del clúster de computadoras (Master - Slave / Fase final)
 
 Al hacer la ejecución de nuestra granja de computadoras para las 600 imágenes, se obtuvieron las siguientes métricas:
 
