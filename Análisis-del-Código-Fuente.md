@@ -64,7 +64,7 @@ Este archivo implementa las funciones declaradas en `image_processing.h`, encarg
 
 ---
 
-###Funciones Implementadas
+### Funciones Implementadas
 
 #### `convertirAGrises`
 
@@ -115,7 +115,7 @@ Este archivo implementa las funciones declaradas en `image_processing.h`, encarg
 
 ---
 
-####`invertirVerticalGrises`
+#### `invertirVerticalGrises`
 
 **Descripción**: Refleja verticalmente una imagen en escala de grises (la última fila pasa a ser la primera, etc).
 
@@ -134,7 +134,7 @@ Este archivo implementa las funciones declaradas en `image_processing.h`, encarg
 
 ---
 
-####`invertirVerticalColor`
+#### `invertirVerticalColor`
 
 **Descripción**: Refleja verticalmente una imagen BMP en color, manteniendo los valores RGB.
 
