@@ -1,6 +1,6 @@
 # Aplicación de Procesamiento de Imágenes con PyQt5
 
-Esta aplicación permite aplicar múltiples filtros de procesamiento a imágenes mediante una interfaz gráfica intuitiva desarrollada con PyQt5. El usuario puede seleccionar carpetas, elegir efectos, ajustar parámetros y generar reportes de manera sencilla.
+Esta aplicación permite aplicar múltiples filtros de procesamiento a imágenes mediante una interfaz gráfica intuitiva desarrollada con PyQt5. El usuario puede seleccionar carpetas, ajustar parámetros y generar reportes de manera sencilla.
 
 ---
 
