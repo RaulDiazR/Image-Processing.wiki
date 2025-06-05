@@ -31,7 +31,7 @@ Esta aplicación permite aplicar múltiples filtros de procesamiento a imágenes
 
 ---
 
-### 5. Inicio del Procesamiento
+### 4. Inicio del Procesamiento
 
 ![image](https://github.com/user-attachments/assets/7c220324-fce7-48c4-b1a0-337d893ebd95)
 
@@ -42,7 +42,7 @@ Esta aplicación permite aplicar múltiples filtros de procesamiento a imágenes
 
 ---
 
-### 6. Generación de Reporte
+### 5. Generación de Reporte
 
 ![Captura de pantalla 2025-06-05 114048](https://github.com/user-attachments/assets/adb50769-fc42-494b-99f8-c45264b6162f)
 
